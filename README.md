@@ -28,9 +28,3 @@ Other cal* programs (a Bulwark calendar settings tool, a sync config tool) becom
 `nix build .#calp`, `nix flake check` (evaluates the package derivations).
 
 License: MIT (LICENSE).
-
-## Design direction
-
-Design decisions for the system this repository is part of.
-
-- Meeting links use paths, not per-person subdomains.
