@@ -9,6 +9,18 @@ It holds no calendar logic. It pins the programs and exposes them as packages, s
 pinned to the version verified against the Stalwart server (the same pin as nixmail; a bump is a deliberate step).
 Calendar itself is Stalwart's built-in calendar; calp owns its declaration (CalendarScheduling, dav service keys, calendar role permissions).
 
+The video rooms (`x86_64-linux`) are assembled from the releases of their code repositories; nothing here is compiled:
+
+| Package | What it is |
+|---|---|
+| `packages.x86_64-linux.cstm` | the room service, the one static executable of the release `cstm-v<version>-x86_64-unknown-linux-musl` |
+| `packages.x86_64-linux.cstw` | the room page, the release tarball `cstw-v<version>.tar.gz` unpacked to `share/cstw` |
+| `packages.x86_64-linux.cstmimage` | the layered image `corbet/cstm`: the executable, the page at `/share/cstw`, a CA bundle, user 65534; no tag, so the tag is the hash of the content |
+
+`releases.nix` holds the version and the SHA-256 (SRI) of each file as the release's `SHA256SUMS` lists it; a new release is a change of that file. The two repositories are
+private, so the files are fetched by the Nix daemon itself (`pkgs/fetchrelease.nix`, the builtin fetcher), which reads the forge with the `netrc-file` of the
+deploying host's daemon configuration.
+
 ## Path
 
 ```
@@ -25,6 +37,6 @@ Other cal* programs (a Bulwark calendar settings tool, a sync config tool) becom
 
 ## Checks
 
-`nix build .#calp`, `nix flake check` (evaluates the package derivations).
+`nix build .#calp`, `nix flake check` (evaluates the package derivations, the room packages included).
 
 License: MIT (LICENSE).

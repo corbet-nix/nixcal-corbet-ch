@@ -1,0 +1,12 @@
+# The released files of the video rooms: the version, and the SHA-256 of the file as the release's SHA256SUMS lists it
+# (written as an SRI hash). A new release is a change of this file and nothing else; nothing here is compiled.
+{
+  cstm = {
+    version = "0.1.0";
+    hash = "sha256-m+Ysnjy8oXLqUtd51cGOc6U+7KIUIupSKd3XDSzHJHw=";
+  };
+  cstw = {
+    version = "0.1.0";
+    hash = "sha256-ZsXKnHo8jrzLqItuQ9CXL+TfPRfojhzm2toI/U44boA=";
+  };
+}

@@ -1,5 +1,5 @@
 {
-  description = "The deployer of the calendar plan: packages the calendar tool (calp) next to the pinned stalwart-cli, for the deploying side (infra) to put into an image.";
+  description = "The deployer of the calendar plan and the video rooms: packages the calendar tool (calp) next to the pinned stalwart-cli, and the room service with its page from their releases, for the deploying side (infra) to put into an image.";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -26,10 +26,12 @@
     in
     {
       # `stalwart-cli snapshot ... | calp drift calendar.json -`
+      #
+      # The video rooms exist for x86_64-linux only (the releases hold one executable for it): `cstm`, `cstw` and the image `cstmimage`.
       packages = forAllSystems (system: {
         calp = calp.packages.${system}.calp;
         stalwart-cli = nixpkgs-stalwart-cli.legacyPackages.${system}.stalwart-cli;
-      });
+      } // lib.optionalAttrs (system == "x86_64-linux") (import ./pkgs/rooms.nix { pkgs = import nixpkgs { inherit system; }; }));
 
       checks = forAllSystems (system:
         let pkgs = import nixpkgs { inherit system; };
@@ -38,7 +40,9 @@
           # unevaluable package fails here without building either.
           calendar-plan-tools = pkgs.writeText "nixcal-plan-tools-drvpaths"
             (builtins.unsafeDiscardStringContext
-              "${self.packages.${system}.calp.drvPath}\n${self.packages.${system}.stalwart-cli.drvPath}\n");
+              ("${self.packages.${system}.calp.drvPath}\n${self.packages.${system}.stalwart-cli.drvPath}\n"
+                + lib.optionalString (system == "x86_64-linux")
+                  "${self.packages.${system}.cstm.drvPath}\n${self.packages.${system}.cstw.drvPath}\n${self.packages.${system}.cstmimage.drvPath}\n"));
         });
     };
 }
