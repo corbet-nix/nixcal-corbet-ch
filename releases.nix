@@ -10,7 +10,7 @@
     hash = "sha256-m+Ysnjy8oXLqUtd51cGOc6U+7KIUIupSKd3XDSzHJHw=";
   };
   cstw = {
-    version = "0.1.0";
-    hash = "sha256-ZsXKnHo8jrzLqItuQ9CXL+TfPRfojhzm2toI/U44boA=";
+    version = "0.2.0";
+    hash = "sha256-PKD35uzH5FMUkNZ5b8CyiPpd6iLuks71OebcQw5gf4g=";
   };
 }
