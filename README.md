@@ -17,6 +17,13 @@ The video meetings (`x86_64-linux`) are assembled from the releases of their cod
 | `packages.x86_64-linux.cstw` | the meeting page, the release tarball `cstw-v<version>.tar.gz` unpacked to `share/cstw` |
 | `packages.x86_64-linux.cstmimage` | the layered image `corbet/cstm`: the executable, the page at `/share/cstw`, a CA bundle, user 65534; no tag, so the tag is the hash of the content |
 
+The calendar sync service (`x86_64-linux`) comes the same way from the release of `corbet-cal/calg` (a public repository, so no credential is needed):
+
+| Package | What it is |
+|---|---|
+| `packages.x86_64-linux.calg` | the release executable `calg-x86_64-linux-gnu` (the sync page is embedded), its interpreter and library paths set again for the store (`autoPatchelfHook`: system SQLite, libgcc_s, glibc) |
+| `packages.x86_64-linux.calgimage` | the layered image `corbet/calg:<version>`: the executable as `calg serve`, a CA bundle, user 10001 |
+
 `releases.nix` holds the version and the SHA-256 (SRI) of each file as the release's `SHA256SUMS` lists it; a new release is a change of that file. The two repositories are
 private, so the files are fetched by the Nix daemon itself (`pkgs/fetchrelease.nix`, the builtin fetcher), which reads the forge with the `netrc-file` of the
 deploying host's daemon configuration.

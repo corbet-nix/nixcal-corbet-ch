@@ -1,9 +1,13 @@
-# The released files of the calendar tool and the video rooms: the version, and the SHA-256 of the file as the release's SHA256SUMS lists it
+# The released files of the calendar tool, the sync service and the video rooms: the version, and the SHA-256 of the file as the release's SHA256SUMS lists it
 # (written as an SRI hash). A new release is a change of this file and nothing else; nothing here is compiled.
 {
   calp = {
     version = "0.1.0";
     hash = "sha256-QhgPaU6VqqTrGdmxMm8FwNyTdTLZEa5sLVR/gPUi9n8=";
+  };
+  calg = {
+    version = "0.2.0";
+    hash = "sha256-A8dBlg/58DK9MfaYQkF7Dtjyv3xfyrWlAzrOGrKCypM=";
   };
   cstm = {
     version = "0.1.0";

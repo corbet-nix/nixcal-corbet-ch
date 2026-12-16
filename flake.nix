@@ -20,12 +20,12 @@
     {
       # `stalwart-cli snapshot ... | calp drift calendar.json -`
       #
-      # `calp` and the video rooms exist for x86_64-linux only (the releases hold one executable for it): `calp`, `cstm`, `cstw` and the image `cstmimage`.
+      # `calp`, the video rooms and the sync service exist for x86_64-linux only (the releases hold one executable for it): `calp`, `cstm`, `cstw`, the image `cstmimage`, `calg` and the image `calgimage`.
       packages = forAllSystems (system: {
         stalwart-cli = nixpkgs-stalwart-cli.legacyPackages.${system}.stalwart-cli;
       } // lib.optionalAttrs (system == "x86_64-linux") (
         let pkgs = import nixpkgs { inherit system; };
-        in { calp = import ./pkgs/calp.nix { inherit pkgs; }; } // import ./pkgs/rooms.nix { inherit pkgs; }
+        in { calp = import ./pkgs/calp.nix { inherit pkgs; }; } // import ./pkgs/rooms.nix { inherit pkgs; } // import ./pkgs/calg.nix { inherit pkgs; }
       ));
 
       checks = forAllSystems (system:
@@ -37,7 +37,7 @@
             (builtins.unsafeDiscardStringContext
               ("${self.packages.${system}.stalwart-cli.drvPath}\n"
                 + lib.optionalString (system == "x86_64-linux")
-                  "${self.packages.${system}.calp.drvPath}\n${self.packages.${system}.cstm.drvPath}\n${self.packages.${system}.cstw.drvPath}\n${self.packages.${system}.cstmimage.drvPath}\n"));
+                  "${self.packages.${system}.calp.drvPath}\n${self.packages.${system}.cstm.drvPath}\n${self.packages.${system}.cstw.drvPath}\n${self.packages.${system}.cstmimage.drvPath}\n${self.packages.${system}.calg.drvPath}\n${self.packages.${system}.calgimage.drvPath}\n"));
         });
     };
 }
