@@ -6,8 +6,8 @@
     hash = "sha256-QhgPaU6VqqTrGdmxMm8FwNyTdTLZEa5sLVR/gPUi9n8=";
   };
   calg = {
-    version = "0.3.3";
-    hash = "sha256-VT5AfKh019m9UuLjUx7L2LE34qs6hXvS2iwsegBSGk0=";
+    version = "0.3.4";
+    hash = "sha256-XtFZJszy2d5KS0uuRECRhjDdgInwxoJXgxuUFwWd33k=";
   };
   cstm = {
     version = "0.1.0";
