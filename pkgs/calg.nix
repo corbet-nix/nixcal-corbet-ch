@@ -27,7 +27,7 @@ let
   };
 
   # corbet/calg:<version>: the executable, a CA bundle for the outbound TLS (Keeper, the calendars, the identity provider) and a passwd entry for the
-  # user. No credential and no configuration: every value arrives as environment and mounted Secrets (workloads brh-fra-k8s/calg). The tag is the
+  # user. No credential and no configuration: every value arrives as environment and mounted Secrets (declared with the Deployment). The tag is the
   # release's version, which the Deployment names.
   calgimage = pkgs.dockerTools.buildLayeredImage {
     name = "corbet/calg";
