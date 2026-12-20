@@ -1,4 +1,4 @@
-# nixcal-corbet-ch
+# nixcal
 
 The deployer flake of the calendar family (`corbet-cal`, repositories `cal*`), the sibling of nixmail for mail.
 It holds no calendar logic. It pins the programs and exposes them as packages, so one pin moves them together.
