@@ -58,6 +58,8 @@ Other cal* programs (a Bulwark calendar settings tool, a sync config tool) becom
 
 ## Checks
 
-`nix build .#calp`, `nix flake check` (evaluates the package derivations, the meeting packages included).
+- `nix flake check`: runs `calendar-plan-tools` and `eval-contracts` on all supported systems, plus the public release smoke checks `calp-smoke` and `calg-smoke` on `x86_64-linux`, without ever building or fetching the private `cstm`/`cstw` packages.
+- `nix fmt`: formats Nix files with `nixfmt`.
+- `nix build .#calp`: builds the public `calp` package directly.
 
 License: MIT (LICENSE).
