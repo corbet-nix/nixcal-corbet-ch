@@ -2,8 +2,11 @@
 # (written as an SRI hash). A new release is a change of this file and nothing else; nothing here is compiled.
 {
   calp = {
-    version = "0.1.0";
-    hash = "sha256-QhgPaU6VqqTrGdmxMm8FwNyTdTLZEa5sLVR/gPUi9n8=";
+    version = "0.2.0";
+    hash = {
+      bin = "sha256-aJUYj1pdPVfKbm0bxcCZmioNoBHYdTMVmRkFYJpaCFg=";
+      tools = "sha256-nNG+3ZVCtR4wrJbDpa14/P5qmwuW0NWLYngcvIYjMAY=";
+    };
   };
   calg = {
     version = "0.3.5";
