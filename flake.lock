@@ -18,17 +18,17 @@
     },
     "nixpkgs-stalwart-cli": {
       "locked": {
-        "lastModified": 1797943947,
-        "narHash": "sha256-qMwkZASvD1+ZAiIECcv6oWCAjUT0Q01NUHviDg9v9Eo=",
+        "lastModified": 1798030393,
+        "narHash": "sha256-k5CGxw2/giRQ9hE+EStvJlPwrWGTd2ngz7F+apznzso=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d0d7a259a60284172b25ca1c44cfe32c8f2adf9d",
+        "rev": "29f7a4bfe2d5aa08a2279a91e78e2ae091e3f8ba",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d0d7a259a60284172b25ca1c44cfe32c8f2adf9d",
+        "rev": "29f7a4bfe2d5aa08a2279a91e78e2ae091e3f8ba",
         "type": "github"
       }
     },
