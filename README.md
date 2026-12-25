@@ -37,7 +37,7 @@ deploying host's daemon configuration (public repositories `calp` and `calg` nee
 ## Quick start
 
 ```nix
-inputs.nixcal.url = "git+https://git.corbet.ch/corbet-nix/nixcal-corbet-ch.git";
+inputs.nixcal.url = "git+https://git.corbet.ch/corbet-nix/nixcal.git";
 ```
 
 `nix build .#calp` and `nix build .#stalwart-cli` need no credential. `cstm`, `cstw` and `cstmimage` fetch from private repositories and build only on a host whose Nix daemon has a `netrc-file` entry for the forge.
