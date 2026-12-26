@@ -39,7 +39,7 @@
         }
         // lib.optionalAttrs (system == "x86_64-linux") (
           let
-            pkgs = import nixpkgs { inherit system; };
+            pkgs = nixpkgs.legacyPackages.${system};
           in
           import ./pkgs/calp.nix { inherit pkgs stalwart-cli; }
           // import ./pkgs/rooms.nix { inherit pkgs; }
@@ -50,7 +50,7 @@
       checks = forAllSystems (
         system:
         let
-          pkgs = import nixpkgs { inherit system; };
+          pkgs = nixpkgs.legacyPackages.${system};
         in
         {
           # The tools evaluate (derivation paths only, string context discarded): a broken input or an
@@ -78,6 +78,6 @@
         })
       );
 
-      formatter = forAllSystems (system: (import nixpkgs { inherit system; }).nixfmt);
+      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
     };
 }
